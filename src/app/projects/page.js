@@ -1,423 +1,268 @@
-import React from 'react'
+"use client";
 
-export default function About() {
+import { useState } from "react";
+import Image from "next/image";
+import {
+  ArrowUpRight, ChevronDown, ShieldCheck, Workflow,
+  Boxes, Code2, Layers3, RefreshCw, CheckCircle2,
+} from "lucide-react";
+import styles from "./projects.module.css";
 
-    return (
-      <main className="relative bg-gray-900 min-h-screen text-white font-sans">
-      
-        {/* prject 001 */}
-        <section
-          id="project-1"
-          className="min-h-screen flex flex-col justify-center items-center py-16 px-4 sm:py-0 sm:px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
+const software = {
+  number: "01", eyebrow: "FLAGSHIP / FULL-STACK ENGINEERING", title: "Handoff Intelligence",
+  type: "Software Application", image: "/featured-handoff-software.webp",
+  alt: "Handoff Intelligence access experience with organization registration and workspace sign in",
+  summary: "An engineering continuity platform designed to make work ownership, structured handoffs, technical incidents, and accountability traceable across an organization.",
+  stack: ["Next.js", "React", "TypeScript", "Node.js", "Express", "MongoDB", "Zod"],
+  link: "https://handoff-intelligence-app.vercel.app/access", linkText: "Live Application",
+  highlights: [
+    ["Role-aware operations", "Owner, Department Admin, Team Admin and Engineer workspaces with scoped permissions."],
+    ["Work & incident lifecycles", "Unified work, assignments, approvals and independently managed technical incidents."],
+    ["Controlled handoffs", "Engineer acceptance, structured evidence, immutable revisions and ownership history."],
+    ["Operational evidence", "Notifications, activity trails, searchable audit data and exportable reports."],
+  ],
+  details: [
+    {title:"Organization, identity & setup", items:[
+      "Organization registration, verification and platform onboarding review.",
+      "Membership invitations, acceptance and access verification.",
+      "Organization-level owner, department, team and engineer hierarchy.",
+      "Department/team setup, operational readiness, launch progress and account profiles.",
+      "Role-specific login, scoped workspaces and organization administration."
+    ]},
+    {title:"Work management & accountability", items:[
+      "Unified work board with records, assignments, priorities, ownership and status changes.",
+      "Approval and delegation workflows across authorized organizational roles.",
+      "Work accountability context, operational dashboards and role-specific overviews.",
+      "Historical ownership periods, work context and evidence-aware reporting."
+    ]},
+    {title:"Incidents, handoffs & continuity", items:[
+      "Technical incident records with linked work context and evidence timeline entries.",
+      "Incident lifecycle managed separately from completed work, with authorized resolution and reopening flows.",
+      "Structured handoff briefs, revisions, clarifications and explicit engineer acceptance.",
+      "Ownership transfer protections and traceable acceptance history.",
+      "Concurrent update safeguards to preserve handoff and timeline consistency."
+    ]},
+    {title:"Insights, notifications & exports", items:[
+      "Role-targeted notifications with read and mark-all-read states.",
+      "Audit explorer with search and filters, organizational operational dashboards and activity context.",
+      "CSV, XLSX and PDF exports for relevant work, audit and ownership reports.",
+      "Readable ownership and handoff histories across multiple reporting sheets."
+    ]},
+    {title:"AI assistance & human control", items:[
+      "Optional AI-supported handoff suggestions with supporting context and human verification.",
+      "Manual handoff preparation and acceptance remain available when AI is unavailable.",
+      "AI suggestions do not autonomously transfer ownership or resolve incidents.",
+      "Provider access and quota-dependent functions are not presented as guaranteed live AI availability."
+    ]},
+    {title:"Architecture, quality & delivery", items:[
+      "Next.js and TypeScript web client; Express API with MongoDB/Mongoose persistence.",
+      "Shared contracts, validation, API gateway and scoped authorization.",
+      "Automated web/API tests, GitHub CI workflows, Docker smoke configuration and deployment documentation.",
+      "Synthetic staging and code-level evidence are distinguished from production validation."
+    ]},
+  ],
+};
 
-          {/* Background Layers */}
-          <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-            <div className="absolute w-[150%] h-[150%] top-[-20%] left-[-20%] bg-gradient-to-r from-[#00eaff0a] via-[#7b00ff15] to-[#00eaff0a] blur-[120px] opacity-60 animate-auroraWave"></div>
-            <div className="absolute w-[140%] h-[140%] bottom-[-25%] right-[-25%] bg-gradient-to-tl from-[#7b00ff10] via-[#00eaff08] to-transparent blur-[100px] opacity-70 animate-auroraWaveSlow"></div>
-            <div className="absolute w-[120%] h-[120%] bg-gradient-to-tr from-cyan-400/5 via-purple-400/3 to-transparent blur-[120px] rotate-[8deg]"></div>
-            <div className="absolute w-[110%] h-[110%] bg-gradient-to-bl from-purple-400/6 via-cyan-400/2 to-transparent blur-[100px] rotate-[-6deg]"></div>
-          </div>
+const landing = {
+  number:"02", eyebrow:"INTERACTIVE / FRONTEND ENGINEERING", title:"Handoff Intelligence — Landing Website",
+  type:"Product Website · Interaction Design", image:"/featured-handoff-landing.webp",
+  alt:"Handoff Intelligence public landing website product introduction",
+  summary:"A public-facing product experience that explains engineering handoffs through visual storytelling, interactive product representations, purposeful motion and responsive design.",
+  stack:["Next.js","React","TypeScript","Three.js","React Three Fiber","GSAP"],
+  link:"https://handoff-intelligence.vercel.app", linkText:"Live Website",
+  panels:[
+    ["Product story", "The engineering handoff problem, product capabilities, roles, human control and the workflow behind continuity."],
+    ["Interaction engineering", "Animated transitions, 3D scenes, product-oriented visual demonstrations and adaptable navigation."],
+  ],
+  details:[
+    {title:"Story & content experience",items:[
+      "Product introduction, pain points and the case for better handoff continuity.",
+      "Feature storytelling around ownership, evidence, traceability and team handoffs.",
+      "How-it-works flows and product-experience demonstrations.",
+      "Role-oriented product messaging and human-controlled decision principles.",
+      "Early-access interest and registration journey."
+    ]},
+    {title:"Interactive frontend",items:[
+      "Purposeful scene-based visuals using Three.js and React Three Fiber.",
+      "GSAP motion, section transitions and interactive interface elements.",
+      "Responsive content layouts and navigation for desktop, tablet and mobile.",
+      "Lightweight portfolio preview reuses the real landing screenshot rather than embedding a costly duplicate 3D experience."
+    ]},
+    {title:"Technical approach & boundaries",items:[
+      "Next.js / React / TypeScript architecture with modular frontend components.",
+      "Visual demonstrations communicate the concept; they are not a replacement for the authenticated software application.",
+      "Motion and navigation should respect usability and reduced-motion preferences where provided."
+    ]},
+  ]
+};
 
-          {/* Project Title */}
-          <h2
-            className="text-[12vw] sm:text-[9vw] md:text-[5vw] font-extrabold mb-6 sm:mb-8 text-center select-none"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(180,220,255,0.55), rgba(120,120,120,0.4), rgba(255,255,255,0.95))",
-              WebkitTextStroke: "1.5px rgba(255,255,255,0.2)",
-              textShadow:
-                "0 0 28px rgba(200,220,255,0.25), 0 0 48px rgba(140,180,255,0.16), inset 0 0 30px rgba(255,255,255,0.22)",
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            CFO CRAFT 001
-          </h2>
-          
-          {/* Project Card */}
-          <div className="relative max-w-5xl w-full flex flex-col md:flex-row items-center gap-8">
+const craft = {
+  number:"03", eyebrow:"BUSINESS / WORKFLOW ENGINEERING", title:"CFO CRAFT",
+  type:"Business Website & Workflow Platform", image:"/featured-cfocraft.webp",
+  alt:"CFO CRAFT company website with financial advisory information",
+  summary:"A multi-page advisory-business website connecting service discovery, industry information, interactive finance tools and customer journeys to operational backend workflows.",
+  stack:["HTML","CSS","JavaScript","Node.js","Express","PostgreSQL","Google Calendar API","Resend"],
+  link:"https://cfocraft.com",linkText:"Live Website",
+  workflows:[
+    ["Consultation booking","Availability, time slots, calendar invitations and confirmation flows."],
+    ["Events","Event interest, registration and notification handling."],
+    ["Careers","Open roles, applications, CV handling and secure review links."],
+    ["Client access","Account creation, authentication, onboarding and access controls."],
+    ["Financial tools","Working capital, overdraft, cash flow, CMA and GST utilities."],
+    ["Enquiries","Contact forms, free reports and transactional communication."],
+  ],
+  details:[
+    {title:"Advisory services & pricing",items:[
+      "Fractional CFO Starter, Core and Growth service pages with pricing and scope guidance.",
+      "Finance Diagnostic and Specialist Project Work services.",
+      "Service positioning, engagement journey and how-we-work/team information.",
+      "These are CFO CRAFT's business offerings, not claims that the software itself provides financial advice."
+    ]},
+    {title:"Industries, knowledge & resources",items:[
+      "Industry-focused pages for Manufacturing, Services, Startups and Trading.",
+      "Case studies, resources, events, business information and downloadable templates.",
+      "Pricing, policies, company/about content and responsive navigation."
+    ]},
+    {title:"Financial utilities",items:[
+      "Working Capital Calculator and Overdraft Cost Calculator.",
+      "Monthly Cash Flow Model and CMA Data Template.",
+      "GST Reconciliation Checklist and related finance-resource experiences."
+    ]},
+    {title:"Booking & calendar integration",items:[
+      "Consultation availability through backend booking services and Google Calendar FreeBusy.",
+      "Booking requests, event creation, invitations, time zone handling and confirmation journeys.",
+      "Duplicate-booking protections and calendar availability reconciliation logic.",
+      "Cloudflare Turnstile and validation-related protections where configured."
+    ]},
+    {title:"Events, careers & communication",items:[
+      "Event interest and submission handling with visitor and owner notifications.",
+      "Career applications and CV upload, controlled downloads and signed review links.",
+      "Contact and free-report requests, validation, email delivery and audit-oriented processing.",
+      "Resend-backed transactional email integration in the Node.js backend."
+    ]},
+    {title:"Accounts, backend & reliability",items:[
+      "Client account sign-up and login journeys, verification, onboarding and session management.",
+      "Express services, PostgreSQL queries, route validation, security middleware and integration boundaries.",
+      "Google Calendar/OAuth-related integration and server-managed credentials.",
+      "Automated test coverage for relevant workflows; enabled production features may differ from code-supported options.",
+      "Phone-based OTP is not represented as an enabled user-facing sign-in flow."
+    ]},
+  ]
+};
 
-            {/* Media */}
-            <div className="w-full md:w-1/2 rounded-3xl overflow-hidden shadow-xl group bg-amber-400 mb-6 md:mb-0"
-                 style={{
-                   background: "linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
-                   border: "1px solid rgba(255,255,255,0.08)",
-                   backdropFilter: "blur(8px)",
-                 }}
-            >
-              <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-all duration-500"
-                   style={{
-                     background: "radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%)",
-                     filter: "blur(25px)",
-                   }}
-              ></div>
+const portfolio = {
+  title:"Karan — Engineering Portfolio",type:"PERSONAL WEBSITE / FRONTEND ENGINEERING",
+  summary:"An evolving Next.js portfolio that brings together verified engineering projects, an authentic professional journey, responsive navigation and visual storytelling through incremental redesign.",
+  stack:["Next.js","React","JavaScript","CSS","Vercel"],
+  highlights:["Holographic homepage and Featured Projects","About Me journey and scroll-aware timeline","Skills, engineering philosophy and case studies","Desktop navigation and mobile icon dock","Shared contact experience and social links","Iterative source-led redesign and deployment"]
+};
 
-              <img
-                src="/cfocraft.png"
-                alt="Project One Screenshot"
-                className="w-full h-full object-cover rounded-3xl"
-              />
-            </div>
-                 
-            {/* Text */}
-            <div className="flex-1 flex flex-col gap-4">
-              <p className="text-gray-300 text-base sm:text-lg md:text-xl leading-relaxed">
-                <span className="font-bold text-white/95">CFO CRAFT 001</span> is a consultancy services web, clean and 
-                professional web application built using frontend and min backend fundamentals. Designed with a 
-                <span className="text-cyan-400 font-semibold"> minimal, immersive UI</span> and 
-                <span className="text-purple-400 font-semibold"> meaningful user experience</span>, focusing on clarity, simplicity, and smooth interactions.
-              </p>
-                 
-              <ul className="list-disc list-inside text-gray-300 space-y-1 text-sm sm:text-base">
-                <li>Clean and intuitive UI with professional layout</li>
-                <li>Minimal animations for distraction-free experience</li>
-                <li>Fully responsive design optimized for all screens</li>
-                <li>Fast-loading, performance-focused architecture</li>
-              </ul>
-                 
-              <p className="text-gray-400 text-sm mt-2">
-                <span className="font-semibold text-white/90">Tech Stack:</span> HTML, CSS, JavaScript, PHP
-              </p>
-                 
-              <a
-                target="_blank"
-                href="https://cfocraft.com/"
-                className="mt-4 inline-block px-6 py-3 rounded-2xl border-2 border-cyan-400 text-cyan-400 font-semibold text-lg hover:bg-cyan-400/10 transition-all duration-300 text-center"
-              >
-                View Live
-              </a>
-            </div>
-                 
-          </div>
-                 
-          {/* Keyframes */}
-          <style>{`
-            @keyframes glassPulse {
-              0% {
-                text-shadow:
-                  0 0 15px rgba(200,220,255,0.2),
-                  0 0 28px rgba(170,200,255,0.12),
-                  inset 0 0 18px rgba(255,255,255,0.1);
-              }
-              100% {
-                text-shadow:
-                  0 0 24px rgba(200,220,255,0.25),
-                  0 0 38px rgba(170,200,255,0.18),
-                  inset 0 0 26px rgba(255,255,255,0.25);
-              }
-            }
-          
-            @keyframes auroraWave {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(40px) translateY(-30px) rotate(8deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-          
-            @keyframes auroraWaveSlow {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(-30px) translateY(20px) rotate(-6deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-          `}</style>
+function Stack({items}){return <div className={styles.stack}>{items.map(item=><span className={styles.pill} key={item}>{item}</span>)}</div>}
 
-        </section>
+function Details({sections,id}){
+  const [open,setOpen] = useState(false);
+  return <div className={styles.details}>
+    <button type="button" className={styles.detailsButton} aria-expanded={open} aria-controls={`${id}-technical`} onClick={()=>setOpen(v=>!v)}>
+      <span><Code2 size={18} aria-hidden="true"/> {open?"Hide Technical Details":"View Complete Technical Details"}</span>
+      <ChevronDown aria-hidden="true" size={20} className={`${styles.chevron} ${open?styles.chevronUp:""}`}/>
+    </button>
+    <div className={`${styles.detailsContent} ${open?styles.detailsOpen:""}`} id={`${id}-technical`} hidden={!open}>
+      <div className={styles.detailsGrid}>
+        {sections.map((section,index)=><section className={styles.detailGroup} key={section.title} aria-labelledby={`${id}-section-${index}`}>
+          <span className={styles.detailIndex}>{String(index+1).padStart(2,"0")}</span>
+          <h4 id={`${id}-section-${index}`}>{section.title}</h4>
+          <ul>{section.items.map(item=><li key={item}>{item}</li>)}</ul>
+        </section>)}
+      </div>
+      <p className={styles.evidenceNote}>Capabilities are described from supplied project source. Code-level implementation, configured availability and verified production behavior are not interchangeable.</p>
+    </div>
+  </div>
+}
 
-        {/* prject 002 */}
-        <section
-          id="project-1"
-          className="min-h-screen flex flex-col justify-center items-center pb-16 sm:pb-0 px-4 sm:px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
+const screenshotDimensions = {
+  "/featured-handoff-software.webp": [1897, 889],
+  "/featured-handoff-landing.webp": [1902, 889],
+  "/featured-cfocraft.webp": [1908, 886],
+  "/project-karan-portfolio.webp": [1920, 890],
+};
+function ProjectImage({src,alt,wide=false}){
+  const [width,height] = screenshotDimensions[src];
+  return <div className={`${styles.imageShell} ${wide?styles.imageWide:""}`}>
+    <Image src={src} alt={alt} width={width} height={height} className={styles.projectImage} unoptimized/>
+  </div>
+}
 
-          {/* Background Layers */}
-          <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-            <div className="absolute w-[150%] h-[150%] top-[-20%] left-[-20%] bg-gradient-to-r from-[#00eaff0a] via-[#7b00ff15] to-[#00eaff0a] blur-[120px] opacity-60 animate-auroraWave"></div>
-            <div className="absolute w-[140%] h-[140%] bottom-[-25%] right-[-25%] bg-gradient-to-tl from-[#7b00ff10] via-[#00eaff08] to-transparent blur-[100px] opacity-70 animate-auroraWaveSlow"></div>
-            <div className="absolute w-[120%] h-[120%] bg-gradient-to-tr from-cyan-400/5 via-purple-400/3 to-transparent blur-[120px] rotate-[8deg]"></div>
-            <div className="absolute w-[110%] h-[110%] bg-gradient-to-bl from-purple-400/6 via-cyan-400/2 to-transparent blur-[100px] rotate-[-6deg]"></div>
-          </div>
+function LiveLink({href,label}){return <a className={styles.liveButton} href={href} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={17} aria-hidden="true"/></a>}
 
-          {/* Project Title */}
-          <h2
-            className="text-[12vw] sm:text-[9vw] md:text-[5vw] font-extrabold mb-6 sm:mb-8 text-center select-none"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(180,220,255,0.55), rgba(120,120,120,0.4), rgba(255,255,255,0.95))",
-              WebkitTextStroke: "1.5px rgba(255,255,255,0.2)",
-              textShadow:
-                "0 0 28px rgba(200,220,255,0.25), 0 0 48px rgba(140,180,255,0.16), inset 0 0 30px rgba(255,255,255,0.22)",
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            CFO Sales Dashboard 002
-          </h2>
-          
-          {/* Project Card */}
-          <div className="relative max-w-5xl w-full flex flex-col md:flex-row items-center gap-8">
+export default function ProjectsPage(){
+ return <main className={styles.projectsPage} id="projects">
+   <section className={`${styles.section} ${styles.hero}`} aria-labelledby="projects-heading">
+     <div className={styles.heroGeometry} aria-hidden="true"><span/><span/><span/></div>
+     <div className={styles.heroInner}>
+       <p className={styles.eyebrow}>ENGINEERING WORK / SELECTED PROJECTS</p>
+       <h1 className={styles.metallic} id="projects-heading">SELECTED PROJECTS</h1>
+       <p className={styles.heroSubtitle}>A closer look at the software systems, digital experiences, and real-world problems behind my work.</p>
+       <div className={styles.projectIndex} aria-label="Projects on this page"><span>01 SOFTWARE</span><span>02 LANDING</span><span>03 CFO CRAFT</span><span>04 PORTFOLIO</span></div>
+     </div>
+     <div className={styles.heroBottom} aria-hidden="true">ENGINEERED WITH INTENTION <ChevronDown size={16}/></div>
+   </section>
 
-            {/* Media */}
-            <div className="w-full md:w-1/2 rounded-3xl overflow-hidden shadow-xl group bg-amber-400 mb-6 md:mb-0"
-                 style={{
-                   background: "linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
-                   border: "1px solid rgba(255,255,255,0.08)",
-                   backdropFilter: "blur(8px)",
-                 }}
-            >
-              <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-all duration-500"
-                   style={{
-                     background: "radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%)",
-                     filter: "blur(25px)",
-                   }}
-              ></div>
+   <section className={`${styles.section} ${styles.softwareSection}`} id="handoff-software" aria-labelledby="software-heading">
+     <div className={styles.container}>
+       <header className={styles.projectHead}><span className={styles.projectEyebrow}>{software.number} / {software.eyebrow}</span><h2 id="software-heading">{software.title}<span className={styles.titleSuffix}> — Software</span></h2><p>{software.type}</p></header>
+       <div className={styles.softwareSplit}>
+         <ProjectImage src={software.image} alt={software.alt}/>
+         <div className={styles.splitContent}>
+           <p className={styles.smallLabel}>THE PROBLEM & THE SOLUTION</p>
+           <p className={styles.lead}>{software.summary}</p>
+           <Stack items={software.stack}/>
+           <LiveLink href={software.link} label={software.linkText}/>
+         </div>
+       </div>
+       <div className={styles.subHead}><Layers3 size={18}/><h3>Engineering highlights</h3></div>
+       <div className={styles.highlights}>{software.highlights.map(([title,description],idx)=><article className={styles.highlight} key={title}><span className={styles.cardNumber}>0{idx+1}</span><h4>{title}</h4><p>{description}</p></article>)}</div>
+       <Details sections={software.details} id="handoff-software"/>
+     </div>
+   </section>
 
-              <img
-                src="/sales-dashboard.png"
-                alt="Project Screenshot"
-                className="w-full h-full object-cover rounded-3xl"
-              />
-            </div>
-                 
-            {/* Text */}
-            <div className="flex-1 flex flex-col gap-4">
-              <p className="text-gray-300 text-base sm:text-lg md:text-xl leading-relaxed">
-                <span className="font-bold text-white/95">CFO Sales Dashboard 002</span> is an
-                enterprise-grade analytics platform built with a modern MERN architecture and
-                optimized for real-world business scalability. It delivers a clean, minimal, and
-                highly responsive <span className="text-cyan-400 font-semibold">UI/UX</span>,
-                backed by a powerful backend engineered for accuracy, automation, and security.
-              </p>
-                 
-              <ul className="list-disc list-inside text-gray-300 space-y-1 text-sm sm:text-base">
-                <li>Auto-processed sales data with intelligent insights</li>
-                <li>Role-based authentication with Google Login & JWT verification</li>
-                <li>Interactive dashboards with charts, KPIs & real-time refresh</li>
-                <li>Industry-standard folder structure with scalable API architecture</li>
-                <li>Minimal UI, smooth animations & pixel-perfect responsiveness</li>
-              </ul>
-                 
-              <p className="text-gray-400 text-sm mt-2">
-                <span className="font-semibold text-white/90">Tech Stack:</span> Next.js, MongoDB, Node.js, Express, TailwindCSS, JWT, Google OAuth
-              </p>
-                 
-              <a
-                target="_blank"
-                href="https://cfocraft.vercel.app/"
-                className="mt-4 inline-block px-6 py-3 rounded-2xl border-2 border-cyan-400 text-cyan-400 font-semibold text-lg hover:bg-cyan-400/10 transition-all duration-300 text-center"
-              >
-                View Live
-              </a>
-            </div>
-                 
-          </div>
-                 
-          {/* Keyframes */}
-          <style>{`
-            @keyframes glassPulse {
-              0% { text-shadow: 0 0 15px rgba(200,220,255,0.2),0 0 28px rgba(170,200,255,0.12),inset 0 0 18px rgba(255,255,255,0.1); }
-              100% { text-shadow: 0 0 24px rgba(200,220,255,0.25),0 0 38px rgba(170,200,255,0.18),inset 0 0 26px rgba(255,255,255,0.25); }
-            }
-            @keyframes auroraWave {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(40px) translateY(-30px) rotate(8deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-            @keyframes auroraWaveSlow {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(-30px) translateY(20px) rotate(-6deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-          `}</style>
+   <section className={`${styles.section} ${styles.landingSection}`} id="handoff-landing" aria-labelledby="landing-heading">
+     <div className={styles.container}>
+       <header className={styles.projectHead}><span className={styles.projectEyebrow}>{landing.number} / {landing.eyebrow}</span><h2 id="landing-heading">{landing.title}</h2><p>{landing.type}</p></header>
+       <ProjectImage src={landing.image} alt={landing.alt} wide/>
+       <div className={styles.visualIntro}><p className={styles.lead}>{landing.summary}</p><LiveLink href={landing.link} label={landing.linkText}/></div>
+       <Stack items={landing.stack}/>
+       <div className={styles.landingPanels}>{landing.panels.map(([title,desc],idx)=><article className={styles.storyPanel} key={title}><span className={styles.cardNumber}>{`0${idx+1}`}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
+       <Details sections={landing.details} id="handoff-landing"/>
+     </div>
+   </section>
 
-        </section>
+   <section className={`${styles.section} ${styles.craftSection}`} id="cfo-craft" aria-labelledby="craft-heading">
+     <div className={styles.container}>
+       <header className={styles.projectHead}><span className={styles.projectEyebrow}>{craft.number} / {craft.eyebrow}</span><h2 id="craft-heading">{craft.title}</h2><p>{craft.type}</p></header>
+       <ProjectImage src={craft.image} alt={craft.alt} wide/>
+       <div className={styles.visualIntro}><p className={styles.lead}>{craft.summary}</p><LiveLink href={craft.link} label={craft.linkText}/></div>
+       <Stack items={craft.stack}/>
+       <div className={styles.workflowTitle}><Workflow size={20}/><h3>Connected business workflows</h3></div>
+       <div className={styles.workflows}>{craft.workflows.map(([name,desc],idx)=><article className={styles.workflow} key={name}><span className={styles.cardNumber}>{String(idx+1).padStart(2,"0")}</span><h4>{name}</h4><p>{desc}</p></article>)}</div>
+       <Details sections={craft.details} id="cfo-craft"/>
+     </div>
+   </section>
 
-        {/* prject 003 */}
-        <section
-          id="project-1"
-          className="min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
+   <section className={`${styles.section} ${styles.portfolioSection}`} id="karan-portfolio" aria-labelledby="portfolio-heading">
+     <div className={styles.container}>
+       <header className={styles.projectHead}><span className={styles.projectEyebrow}>04 / {portfolio.type}</span><h2 id="portfolio-heading">{portfolio.title}</h2></header>
+       <div className={styles.portfolioSplit}>
+         <ProjectImage src="/project-karan-portfolio.webp" alt="Actual Karan Portfolio homepage hero shown during desktop quality assurance"/>
+         <div className={styles.portfolioText}><p className={styles.lead}>{portfolio.summary}</p><Stack items={portfolio.stack}/><ul className={styles.portfolioList}>{portfolio.highlights.map(item=><li key={item}><CheckCircle2 size={16} aria-hidden="true"/>{item}</li>)}</ul></div>
+       </div>
+     </div>
+   </section>
 
-          {/* Background Layers */}
-          <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
-            <div className="absolute w-[150%] h-[150%] top-[-20%] left-[-20%] bg-gradient-to-r from-[#00eaff0a] via-[#7b00ff15] to-[#00eaff0a] blur-[120px] opacity-60 animate-auroraWave"></div>
-            <div className="absolute w-[140%] h-[140%] bottom-[-25%] right-[-25%] bg-gradient-to-tl from-[#7b00ff10] via-[#00eaff08] to-transparent blur-[100px] opacity-70 animate-auroraWaveSlow"></div>
-            <div className="absolute w-[120%] h-[120%] bg-gradient-to-tr from-cyan-400/5 via-purple-400/3 to-transparent blur-[120px] rotate-[8deg]"></div>
-            <div className="absolute w-[110%] h-[110%] bg-gradient-to-bl from-purple-400/6 via-cyan-400/2 to-transparent blur-[100px] rotate-[-6deg]"></div>
-          </div>
-
-          {/* Project Title */}
-          <h2
-            className="text-[12vw] sm:text-[9vw] md:text-[5vw] font-extrabold mb-6 sm:mb-8 text-center select-none"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(180,220,255,0.55), rgba(120,120,120,0.4), rgba(255,255,255,0.95))",
-              WebkitTextStroke: "1.5px rgba(255,255,255,0.2)",
-              textShadow:
-                "0 0 28px rgba(200,220,255,0.25), 0 0 48px rgba(140,180,255,0.16), inset 0 0 30px rgba(255,255,255,0.22)",
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            Portfolio 003
-          </h2>
-          
-          {/* Project Card */}
-          <div className="relative max-w-5xl w-full flex flex-col md:flex-row items-center gap-8">
-
-            {/* Media */}
-            <div className="w-full md:w-1/2 rounded-3xl overflow-hidden shadow-xl group bg-amber-400 mb-6 md:mb-0"
-                 style={{
-                   background: "linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02))",
-                   border: "1px solid rgba(255,255,255,0.08)",
-                   backdropFilter: "blur(8px)",
-                 }}
-            >
-              <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-all duration-500"
-                   style={{
-                     background: "radial-gradient(circle, rgba(255,255,255,0.2), transparent 60%)",
-                     filter: "blur(25px)",
-                   }}
-              ></div>
-
-              <img
-                src="/karan-portfolio.png"
-                alt="Portfolio Screenshot"
-                className="w-full h-full object-cover rounded-3xl"
-              />
-            </div>
-                 
-            {/* Text */}
-            <div className="flex-1 flex flex-col gap-4">
-              <p className="text-gray-300 text-base sm:text-lg md:text-xl leading-relaxed">
-                <span className="font-bold text-white/95">Portfolio 003</span> is my personal
-                digital identity — a fully crafted platform that represents who I am, what I build,
-                and the level of experience I deliver. Designed with a minimal, immersive
-                <span className="text-cyan-400 font-semibold"> UI/UX vision</span>, the portfolio
-                highlights my journey, projects, creativity, and capability to solve
-                <span className="text-purple-400 font-semibold"> real-world problems</span> with
-                clean engineering and impactful design.
-              </p>
-                 
-              <ul className="list-disc list-inside text-gray-300 space-y-1 text-sm sm:text-base">
-                <li>Modern, client-focused UI/UX built with precision</li>
-                <li>Smooth micro-interactions & minimal animations</li>
-                <li>Experience, projects, timeline & vision showcased beautifully</li>
-                <li>Fully responsive layout designed for all screens</li>
-                <li>Clean structure with professional presentation</li>
-              </ul>
-                 
-              <p className="text-gray-400 text-sm mt-2">
-                <span className="font-semibold text-white/90">Tech Stack:</span> Next.js, TailwindCSS, Framer Motion
-              </p>
-                 
-              <a
-                target="_blank"
-                href="#"
-                className="mt-4 inline-block px-6 py-3 rounded-2xl border-2 border-cyan-400 text-cyan-400 font-semibold text-lg hover:bg-cyan-400/10 transition-all duration-300 text-center"
-              >
-                View Live
-              </a>
-            </div>
-                 
-          </div>
-                 
-          {/* Keyframes */}
-          <style>{`
-            @keyframes glassPulse {
-              0% { text-shadow: 0 0 15px rgba(200,220,255,0.2),0 0 28px rgba(170,200,255,0.12),inset 0 0 18px rgba(255,255,255,0.1); }
-              100% { text-shadow: 0 0 24px rgba(200,220,255,0.25),0 0 38px rgba(170,200,255,0.18),inset 0 0 26px rgba(255,255,255,0.25); }
-            }
-            @keyframes auroraWave {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(40px) translateY(-30px) rotate(8deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-            @keyframes auroraWaveSlow {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(-30px) translateY(20px) rotate(-6deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-          `}</style>
-
-        </section>
-
-        {/* IMMERSIVE FULLSCREEN PROJECT METRICS */}
-        <section className="relative h-auto py-10 sm:py-0 sm:min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-[#05060a] px-4 sm:px-10">
-
-          {/* Floating Micro Particles */}
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-[6px] h-[6px] sm:w-[10px] sm:h-[10px] bg-white/50 rounded-full blur-[1.5px] sm:blur-[2px]"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animation: `atomFloat ${3 + Math.random() * 4}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 4}s`,
-              }}
-            ></div>
-          ))}
-
-          {/* Deep Nebula Gradient Field */}
-          <div className="absolute inset-0 -z-10">
-            <div className="absolute w-[160%] h-[160%] -top-52 -left-40 bg-gradient-to-br from-[#00eaff15] via-[#0077ff10] to-transparent blur-[150px] opacity-50 rotate-[12deg]"></div>
-            <div className="absolute w-[150%] h-[150%] -bottom-52 -right-40 bg-gradient-to-tl from-[#c400ff18] via-[#6600ff10] to-transparent blur-[160px] opacity-40 rotate-[-14deg]"></div>
-            <div className="absolute w-[180%] h-[180%] top-0 left-1/2 -translate-x-1/2 bg-gradient-to-b from-white/5 via-transparent to-transparent blur-[200px] opacity-25"></div>
-          </div>
-        
-          {/* Floating Aurora Waves */}
-          <div className="absolute inset-0 -z-[5] overflow-hidden">
-            <div className="absolute w-[200%] h-[200%] -top-1/3 left-[-30%] bg-[radial-gradient(ellipse_at_center,_rgba(0,255,255,0.12),_transparent_60%)] animate-auroraShift"></div>
-            <div className="absolute w-[180%] h-[180%] bottom-[-35%] right-[-25%] bg-[radial-gradient(circle,_rgba(150,0,255,0.10),_transparent_65%)] animate-auroraShiftAlt"></div>
-          </div>
-        
-          {/* Floating Light Orbs */}
-          {[...Array(6)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-20 sm:w-32 h-20 sm:h-32 rounded-full bg-white/30 blur-2xl sm:blur-3xl opacity-30 sm:opacity-40"
-              style={{
-                left: `${10 + i * 14}%`,
-                top: `${10 + (i % 3) * 25}%`,
-                animation: `floatY 9s ease-in-out ${i}s infinite`
-              }}
-            />
-          ))}
-
-          {/* Metrics Cards */}
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12 w-full max-w-7xl">
-            {[
-              { num: "12+", title: "Innovative Web Projects" },
-              { num: "7+", title: "3D & Animated Experiences" },
-              { num: "4K", title: "Ultra HD Design Experiments" },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="group relative backdrop-blur-2xl p-8 sm:p-12 rounded-3xl border border-white/10 bg-white/5 hover:bg-white/10 transition-all duration-700 shadow-[0_0_60px_-12px_rgba(0,200,255,0.4)] hover:shadow-[0_0_95px_-10px_rgba(0,200,255,0.8)]"
-              >
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-b from-cyan-300/20 to-transparent transition-all duration-700 rounded-3xl"></div>
-            
-                <div className="relative z-10 text-center">
-                  <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 to-blue-400 drop-shadow-xl transform group-hover:scale-105 sm:group-hover:scale-110 transition-all duration-700">
-                    {item.num}
-                  </h1>
-                  <p className="mt-3 sm:mt-4 text-lg sm:text-xl md:text-2xl text-gray-200 tracking-wide group-hover:text-white transition-colors duration-500">
-                    {item.title}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-        </section>
-          
-      </main>
-    );
-
+   <section className={`${styles.section} ${styles.philosophy}`} id="engineering-philosophy" aria-labelledby="philosophy-heading">
+     <div className={styles.container}>
+       <header className={styles.philosophyHead}><p className={styles.eyebrow}>BEYOND THE CODE</p><h2 id="philosophy-heading" className={styles.metallic}>Built with purpose.<br/>Engineered with care.</h2><p>Across software systems, interactive experiences, and business workflows, my focus remains the same: understanding real problems, building practical solutions, and continuously improving how they work.</p></header>
+       <div className={styles.principles}><div><Boxes size={22}/><span>Systems Thinking</span></div><div><ShieldCheck size={22}/><span>Practical Engineering</span></div><div><RefreshCw size={22}/><span>Continuous Improvement</span></div></div>
+     </div>
+   </section>
+ </main>
 }

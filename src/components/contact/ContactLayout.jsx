@@ -20,6 +20,9 @@ export default function ContactLayout() {
   const [attempted, setAttempted] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [website, setWebsite] = useState("");
   const [resumeNotice, setResumeNotice] = useState(false);
 
   const errors = {
@@ -32,20 +35,48 @@ export default function ContactLayout() {
   const updateField = (name, value) => {
     setFields((previous) => ({ ...previous, [name]: value }));
     setFeedback("");
+    setSent(false);
     setCopied(false);
   };
 
-  const onSubmit = (event) => {
+  const onSubmit = async (event) => {
     event.preventDefault();
+    if (sending) return;
     setAttempted(true);
     setCopied(false);
+    setSent(false);
     if (Object.values(errors).some(Boolean)) {
       setFeedback("Please correct the highlighted fields.");
       return;
     }
-    // No message-delivery backend or verified recipient exists in this repository.
-    // Do not claim that submitting this form sends a message.
-    setFeedback("Your message has not been sent. Direct email delivery is not configured yet. You can copy your message below and reach out through LinkedIn.");
+
+    setSending(true);
+    setFeedback("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: fields.name.trim(),
+          email: fields.email.trim(),
+          message: fields.message.trim(),
+          website,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Your message could not be sent. Please try again.");
+      }
+      setSent(true);
+      setFeedback("Message submitted successfully! Thanks for reaching out.");
+      setFields({ name: "", email: "", message: "" });
+      setWebsite("");
+      setAttempted(false);
+    } catch (error) {
+      setFeedback(error.message || "Your message could not be sent. Please try again or use direct email.");
+    } finally {
+      setSending(false);
+    }
   };
 
   const copyDraft = async () => {
@@ -132,7 +163,7 @@ export default function ContactLayout() {
           </p>
         </div>
 
-        {/* Right: validated form. Delivery is explicitly pending configuration. */}
+        {/* Right: validated form with server-side email delivery. */}
         <form
           onSubmit={onSubmit}
           noValidate
@@ -141,6 +172,12 @@ export default function ContactLayout() {
           <h3 className={`${dancing.className} mb-1 text-3xl font-semibold`}>
             <span className="bg-gradient-to-br from-cyan-400 to-purple-500 bg-clip-text text-transparent">Connect</span>
           </h3>
+          {/* Hidden honeypot: ordinary visitors never interact with this field. */}
+          <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
+            <label htmlFor="contact-website">Website (leave blank)</label>
+            <input id="contact-website" name="website" type="text" tabIndex={-1}
+              autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+          </div>
           <div>
             <label htmlFor="contact-name" className="sr-only">Your Name</label>
             <input
@@ -172,13 +209,13 @@ export default function ContactLayout() {
             {attempted && errors.message && <p id="contact-message-error" className="mt-1 text-xs text-rose-200">{errors.message}</p>}
           </div>
           <button
-            type="submit"
+            type="submit" disabled={sending} aria-busy={sending}
             className={`${permanent.className} min-h-12 rounded-lg border border-white/30 bg-white/20 px-6 py-3 text-base tracking-wide text-white transition-all hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300 sm:text-xl`}
-          >Send Message</button>
+          >{sending ? "Sending..." : "Send Message"}</button>
           {feedback && (
-            <div role="status" aria-live="polite" className="space-y-3 rounded-lg border border-cyan-300/30 bg-black/25 p-3 text-sm leading-relaxed text-gray-100">
+            <div role={sent ? "status" : "alert"} aria-live={sent ? "polite" : "assertive"} className="space-y-3 rounded-lg border border-cyan-300/30 bg-black/25 p-3 text-sm leading-relaxed text-gray-100">
               <p>{feedback}</p>
-              {attempted && !Object.values(errors).some(Boolean) && (
+              {!sent && attempted && !Object.values(errors).some(Boolean) && (
                 <button
                   type="button" onClick={copyDraft}
                   className="rounded-lg border border-cyan-400/60 px-4 py-2 font-semibold text-cyan-200 transition-colors hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"

@@ -1,647 +1,364 @@
 "use client";
 
-import React from 'react'
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Braces, Bug, CheckCircle2,
+  ChevronRight, Code2, Database, GitBranch, Layers3, Lightbulb,
+  MonitorSmartphone, RefreshCw, Route, Search, Server, ShieldCheck,
+  Target, TestTube2, Workflow, Zap,
+} from "lucide-react";
+import styles from "./skills.module.css";
 
-export default function About() {
+const engineering = [
+  { icon: Code2, title: "Programming Fundamentals", description: "JavaScript, TypeScript, Python practice, asynchronous code, and the programming concepts behind maintainable applications." },
+  { icon: BrainCircuit, title: "Problem Solving & DSA", description: "Break down problems, explore algorithmic approaches, reason about complexity, and practice data structures." },
+  { icon: Layers3, title: "Clean Code & Architecture", description: "Modularity, separation of concerns, SOLID principles, dependency injection, and purposeful refactoring." },
+  { icon: TestTube2, title: "Testing & Quality", description: "Unit, integration, and regression tests; assertions, edge cases, and behavioral verification." },
+  { icon: Bug, title: "Debugging & Reliability", description: "Reproduce issues, inspect logs and state changes, handle failures, and protect against regressions." },
+  { icon: GitBranch, title: "Engineering Workflow", description: "Git-based development, code review, documentation, CI workflows, and careful release verification." },
+];
 
-  const skillsrates = [
-    { 
-      name: "Functional Dev",
-      glow: "cyan",
-      metric: "90%",
-      color: "from-cyan-400 via-blue-400 to-purple-400",
-      description: "Core programming, functional engineering, modular architecture.",
-      icons: [
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-      ]
-    },
-    { 
-      name: "Creative Dev",
-      glow: "magenta",
-      metric: "80%",
-      color: "from-pink-400 via-purple-400 to-indigo-400",
-      description: "React, Next.js, Framer Motion, 3D & scroll-triggered animations.",
-      icons: [
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-        "https://static.cdnlogo.com/logos/g/31/gsap-greensock.svg"
-      ]
-    },
-    { 
-      name: "Full-Stack Dev",
-      glow: "emerald",
-      metric: "95%",
-      color: "from-green-400 via-teal-400 to-blue-400",
-      description: "HTML, CSS, JS, jQuery, Bootstrap, PHP backend, MySQL DB.",
-      icons: [
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
-      ]
-    },
-    { 
-      name: "MERN Dev",
-      glow: "pink",
-      metric: "85%",
-      color: "from-orange-400 via-red-400 to-pink-400",
-      description: "MongoDB, Express, React, Node.js, API & real-time apps.",
-      icons: [
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
-        "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
-      ]
-    }
-  ];
+const stackLayers = [
+  { icon: MonitorSmartphone, name: "Frontend", subtitle: "What people interact with", items: ["HTML & CSS", "JavaScript / TypeScript", "React & Next.js", "Responsive UI and forms"] },
+  { icon: Route, name: "APIs & Integration", subtitle: "How systems communicate", items: ["REST APIs", "Input validation", "Google Calendar API", "Transactional email"] },
+  { icon: Server, name: "Backend", subtitle: "Where workflows execute", items: ["Node.js & Express", "Services and controllers", "Authentication & authorization", "Error and state handling"] },
+  { icon: Database, name: "Data", subtitle: "How information persists", items: ["MongoDB & Mongoose", "PostgreSQL", "Data modeling", "Queries and consistency"] },
+];
 
-    return (
-      <main className="relative bg-gray-900 min-h-screen text-white font-sans">
-      
-        {/* main skils 01 section */}
-        <section
-          id="functional-dev"
-          className="min-h-screen flex flex-col justify-center py-16 sm:py-0 items-center px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
-          {/* Ambient Layered Aurora Glow */}
-          <div className="absolute inset-0 -z-20">
-            <div className="absolute w-[160%] h-[160%] -top-48 -left-48 
-                            bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-purple-500/15 
-                            blur-[180px] animate-auroraWaveSlow"></div>
-            <div className="absolute w-[150%] h-[150%] -bottom-48 -right-48 
-                            bg-gradient-to-tl from-pink-500/15 via-orange-400/10 to-yellow-500/15 
-                            blur-[150px] animate-auroraWaveSlow delay-1500"></div>
+const aiSteps = [
+  ["Understand", "Read requirements and source context"], ["Explore", "Evaluate approaches and trade-offs"],
+  ["Implement", "Propose and refine scoped changes"], ["Review", "Inspect code and assumptions"],
+  ["Validate", "Run checks and examine evidence"], ["Deliver", "Accept only verified outcomes"],
+];
+const aiSkills = [
+  ["Code understanding", "Navigate an existing codebase and identify relevant dependencies."],
+  ["Assisted implementation", "Turn scoped requirements into changes that can be reviewed."],
+  ["Decision support", "Compare options, risks, and maintainability trade-offs."],
+  ["Debugging support", "Investigate error messages, logs, and likely failure paths."],
+  ["Testing support", "Explore edge cases and create test scenarios for verification."],
+  ["Context & verification", "Check AI suggestions against actual source, tests, and expected behavior."],
+];
+const automationSkills = [
+  ["Workflow Modeling", "Define triggers, conditions, decisions, and expected outcomes."],
+  ["External Integrations", "Connect APIs, calendars, email systems, and application services."],
+  ["Event-Based Execution", "Respond to form submissions, approvals, and state transitions."],
+  ["Failure Handling", "Validate requests, prevent duplicates, and manage uncertain outcomes."],
+  ["Secure Processing", "Respect permissions and protect access to sensitive resources."],
+  ["Operational Evidence", "Preserve useful notifications, histories, and audit trails."],
+];
+const automationExamples = [
+  { name: "CFO CRAFT / Consultation booking", text: "Check Google Calendar availability, create a booking, and send invitations, with safeguards against duplicates and uncertain provider errors." },
+  { name: "CFO CRAFT / Careers & events", text: "Process submissions, notify the right people, and provide authorized CV access with signed links." },
+  { name: "Handoff Intelligence / Work transitions", text: "Connect assignment and handoff actions to controlled state changes, role-targeted notifications, and traceable history." },
+];
+const productSteps = [
+  ["Discover", "Understand users and their problems"], ["Plan", "Define scope and architecture"],
+  ["Build", "Implement connected features"], ["Validate", "Test behavior and reliability"],
+  ["Deliver", "Release and verify"], ["Improve", "Refine from issues and feedback"],
+];
+const productSkills = [
+  ["Requirements & Scope", "Clarify functionality, users, boundaries, and success conditions."],
+  ["Product Architecture", "Connect interfaces, APIs, data, and external services."],
+  ["End-to-End Implementation", "Build usable flows from UI interaction to persistence."],
+  ["User Experience", "Design navigation, forms, feedback, and approval journeys."],
+  ["Testing & Delivery", "Validate features and verify the released experience."],
+  ["Iteration", "Improve a real product without unnecessary rewrites."],
+];
+const products = [
+  { title: "Handoff Intelligence", text: "A role-aware engineering platform connecting work, incidents, handoff acceptance, notifications, and traceable accountability." },
+  { title: "CFO CRAFT", text: "A business website that connects consultation booking, careers, events, client access, and financial tools." },
+  { title: "Karan Portfolio", text: "An evolving presentation of engineering work, designed through source-led improvements, responsive interfaces, and meaningful case studies." },
+];
+const promptSteps = [
+  { label: "Goal", question: "What needs to be achieved?", detail: "State the exact problem, the desired outcome, and how success will be judged.", example: "Implement a verified booking flow rather than simply ‘add a booking button’." },
+  { label: "Context", question: "What information matters?", detail: "Supply relevant files, existing behavior, system decisions, and constraints from the real project.", example: "Identify the booking service, Calendar integration, and existing regression tests." },
+  { label: "Constraints", question: "What must be protected?", detail: "Specify security, scope, existing functionality, and what the proposed changes must not touch.", example: "Preserve confirmed reservations when an external API result is uncertain." },
+  { label: "Output", question: "What deliverable is needed?", detail: "Define the expected artifact, structure, files, and level of completion.", example: "A focused source update with corresponding tests and clear change notes." },
+  { label: "Validation", question: "How is correctness checked?", detail: "Compare the output with acceptance criteria and verify with real checks and review.", example: "Run duplicate-booking and failure-path tests before accepting the change." },
+];
+const promptSkills = [
+  ["Structured prompt design", "Objectives, scope, output requirements, and acceptance criteria."],
+  ["Context engineering", "Relevant files, specifications, decisions, and source evidence."],
+  ["Task decomposition", "Smaller, independently verifiable steps."],
+  ["Constraint management", "Preserve functionality, boundaries, and security expectations."],
+  ["Iterative refinement", "Review feedback, correct assumptions, and improve the instructions."],
+  ["Output verification", "Compare generated work with requirements and real checks."],
+  ["Technical & creative creation", "Specifications, documentation, UI concepts, and clear communication."],
+];
+const productQuestions = [
+  { key: "WHO?", title: "Who experiences the problem?", description: "Understand users, responsibilities, and contexts." },
+  { key: "WHY?", title: "Why does it matter?", description: "Identify the friction and meaningful outcome." },
+  { key: "WHAT?", title: "What should be built?", description: "Choose a useful scope without unnecessary features." },
+  { key: "HOW?", title: "How should it work?", description: "Balance usability, constraints, and engineering cost." },
+];
+const thinkingSkills = [
+  ["Problem discovery", "Understand needs before proposing features."],
+  ["User-centered thinking", "Consider distinct roles and real user journeys."],
+  ["Prioritization & scope", "Select valuable work and avoid unnecessary complexity."],
+  ["Trade-off evaluation", "Balance usability, risk, effort, and maintainability."],
+  ["Workflow & UX decisions", "Make interactions, feedback, and approvals purposeful."],
+  ["Feedback & iteration", "Use testing and observations to refine decisions."],
+];
+const decisions = [
+  { label: "Handoff Intelligence", problem: "Different organization roles need clear authority and work ownership.", decision: "Use role-specific workspaces and scoped authorization.", reasoning: "People see the actions relevant to their responsibility, while handoff and ownership changes remain accountable." },
+  { label: "CFO CRAFT", problem: "Visitors need to book a consultation without manual calendar coordination.", decision: "Connect available time slots to the owner’s Calendar workflow.", reasoning: "The public booking experience follows actual availability and communicates the appointment to participants." },
+  { label: "Karan Portfolio", problem: "A technology list alone does not communicate engineering experience.", decision: "Show source-grounded project stories and readable evidence.", reasoning: "Project context and implementation details help visitors understand capabilities beyond labels." },
+];
+const problemSkills = [
+  ["Analytical thinking", "Divide complex situations into smaller verifiable questions."],
+  ["DSA & algorithms", "Practice data structures, patterns, and complexity reasoning."],
+  ["Root-cause analysis", "Distinguish observable symptoms from underlying causes."],
+  ["Systematic debugging", "Use logs, reproductions, and state transitions as evidence."],
+  ["Solution evaluation", "Consider correctness, simplicity, reliability, and maintainability."],
+  ["Verification & learning", "Test edge cases and use failures to guide future improvements."],
+];
+const problemCases = [
+  { label: "CFO CRAFT / Booking reliability", problem: "Avoid duplicate bookings and availability inconsistencies.", investigate: "Examine calendar busy intervals, pending reservations, idempotency, and provider error behavior.", solution: "Use availability checks, duplicate protection, and safe handling of uncertain calendar responses.", verify: "Test busy slots, duplicates, cancellations, and failure paths." },
+  { label: "Handoff Intelligence / Ownership consistency", problem: "Protect ownership and timeline history when handoffs and updates overlap.", investigate: "Inspect authorization, revision guards, handoff acceptance, and timeline-writing order.", solution: "Enforce scoped ownership rules, explicit acceptance, and serialized transitions.", verify: "Use targeted tests and role-based workflow checks." },
+  { label: "Portfolio / Responsive layout", problem: "Excessive section gaps and a hero cue that could be pushed below the viewport.", investigate: "Compare section padding, viewport height, breakpoints, and real screenshots.", solution: "Adjust content-driven spacing and hero proportions without redesigning accepted pages.", verify: "Review desktop, tablet, and mobile presentation." },
+];
+const toolbox = [
+  { icon: Code2, name: "Languages & Web", skills: ["JavaScript", "TypeScript", "HTML5", "CSS3"], practice: ["Python · learning/practice"] },
+  { icon: MonitorSmartphone, name: "Frontend & Interaction", skills: ["React", "Next.js", "Responsive CSS", "Three.js / React Three Fiber", "GSAP"], practice: ["Interface animation and accessibility practice"] },
+  { icon: Server, name: "Backend & APIs", skills: ["Node.js", "Express", "REST APIs", "Authentication & permissions", "Zod validation"], practice: [] },
+  { icon: Database, name: "Databases", skills: ["MongoDB", "Mongoose", "PostgreSQL", "SQL"], practice: [] },
+  { icon: GitBranch, name: "Engineering & Delivery", skills: ["Git", "GitHub", "Automated testing", "GitHub CI", "Vercel", "Hostinger"], practice: ["Docker smoke configuration · project evidence", "CI/CD concepts · ongoing learning", "Render · deployment experience"] },
+  { icon: BrainCircuit, name: "AI & Integrations", skills: ["AI-assisted engineering", "Prompt & context design", "Google Calendar OAuth/API", "Resend email API"], practice: ["AI-provider-dependent features · not guaranteed live"] },
+];
+const evidence = [
+  { name: "Handoff Intelligence / Software", detail: "Role-aware architecture, access control, work and incident lifecycles, structured handoffs, testing, and audit evidence.", href: "/projects#handoff-software" },
+  { name: "Handoff Intelligence / Landing", detail: "Next.js, interactive 3D experience, responsive visual storytelling, and motion engineering.", href: "/projects#handoff-landing" },
+  { name: "CFO CRAFT", detail: "Node.js workflows, PostgreSQL, Google Calendar booking, transactional emails, events, and secure careers flows.", href: "/projects#cfo-craft" },
+  { name: "Karan Portfolio", detail: "Responsive UI, source-grounded technical narratives, component design, and iterative improvements.", href: "/projects#karan-portfolio" },
+];
+
+function SectionHead({ index, eyebrow, title, subtitle }) {
+  return (
+    <header className={styles.sectionHead}>
+      <p className={styles.eyebrow}>{index} / {eyebrow}</p>
+      <h2 className={styles.metallic}>{title}</h2>
+      <p className={styles.sectionSubtitle}>{subtitle}</p>
+    </header>
+  );
+}
+function SkillsList({ items }) {
+  return <div className={styles.skillRows}>
+    {items.map(([name, text], i) => <div className={styles.skillRow} key={name}>
+      <span className={styles.rowNumber}>{String(i + 1).padStart(2, "0")}</span>
+      <div><h3>{name}</h3><p>{text}</p></div>
+    </div>)}
+  </div>;
+}
+function EvidenceBlock({ label, children }) {
+  return <aside className={styles.evidenceBlock}>
+    <p className={styles.evidenceLabel}><CheckCircle2 size={17} aria-hidden="true" /> {label}</p>
+    <div className={styles.evidenceBody}>{children}</div>
+  </aside>;
+}
+function ProgressTrack({ children, className = "", label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = node.getBoundingClientRect();
+      const viewHeight = window.innerHeight || 1;
+      const start = viewHeight * 0.85;
+      const end = viewHeight * 0.2;
+      const range = rect.height + start - end;
+      const progress = Math.max(0, Math.min(1, (start - rect.top) / Math.max(1, range)));
+      node.style.setProperty("--flow-progress", String(progress));
+    };
+    const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (frame) window.cancelAnimationFrame(frame); };
+  }, []);
+  return <div ref={ref} className={`${styles.progressTrack} ${className}`} aria-label={label}>{children}</div>;
+}
+function SelectableExplorer({ options, selected, onSelect, label, id }) {
+  return <div className={styles.selector} role="group" aria-label={label}>
+    {options.map((option, i) => <button key={option} type="button" className={`${styles.selectButton} ${selected === i ? styles.selectButtonActive : ""}`} onClick={() => onSelect(i)} aria-pressed={selected === i} aria-controls={id}>
+      <span>{String(i + 1).padStart(2, "0")}</span>{option}<ChevronRight size={16} aria-hidden="true" />
+    </button>)}
+  </div>;
+}
+function DetailItem({ label, children }) {
+  return <div className={styles.detailItem}><span>{label}</span><p>{children}</p></div>;
+}
+
+export default function SkillsPage() {
+  const [promptIndex, setPromptIndex] = useState(0);
+  const [decisionIndex, setDecisionIndex] = useState(0);
+  const [problemIndex, setProblemIndex] = useState(0);
+  const prompt = promptSteps[promptIndex];
+  const decision = decisions[decisionIndex];
+  const problem = problemCases[problemIndex];
+
+  return <main className={styles.skillsPage}>
+    <section className={`${styles.hero} ${styles.section}`} aria-labelledby="skills-title">
+      <div className={styles.heroGeometry} aria-hidden="true"><span /><span /><span /></div>
+      <div className={styles.heroInner}>
+        <p className={styles.eyebrow}>ENGINEERING CAPABILITIES / TECHNICAL EXPERTISE</p>
+        <h1 id="skills-title" className={`${styles.metallic} ${styles.heroTitle}`}>TECHNICAL SKILLS</h1>
+        <p className={styles.heroSubtitle}>Technologies I work with. Engineering practices I apply. Skills strengthened through real projects and continuous learning.</p>
+        <nav className={styles.heroTags} aria-label="Skills page sections">
+          <a href="#software-engineering">SOFTWARE</a><a href="#full-stack">FULL-STACK</a><a href="#ai-native">AI & AUTOMATION</a><a href="#technical-toolbox">ENGINEERING TOOLS</a>
+        </nav>
+      </div>
+      <a className={styles.heroCue} href="#software-engineering">EXPLORE MY CAPABILITIES <ArrowDown size={15} aria-hidden="true" /></a>
+    </section>
+
+    <section id="software-engineering" className={`${styles.section} ${styles.software}`}>
+      <div className={styles.container}>
+        <SectionHead index="02" eyebrow="SOFTWARE ENGINEERING" title="Engineering beyond writing code." subtitle="Building reliable and maintainable software through programming fundamentals, structured problem-solving, clean architecture, testing, debugging, and continuous improvement." />
+        <div className={styles.engineeringGrid}>{engineering.map(({ icon: Icon, title, description }, i) => <article key={title} className={styles.engineeringCard}>
+          <div className={styles.cardTop}><Icon size={26} strokeWidth={1.7} aria-hidden="true" /><span>{String(i + 1).padStart(2, "0")}</span></div>
+          <h3>{title}</h3><p>{description}</p>
+        </article>)}</div>
+        <EvidenceBlock label="SOFTWARE ENGINEERING IN PRACTICE">
+          <p><strong>Handoff Intelligence:</strong> Scoped authorization, ownership workflows, incident lifecycle, auditability, and automated tests.</p>
+          <p><strong>CFO CRAFT:</strong> Booking reliability, input validation, API integrations, backend workflows, and targeted testing.</p>
+        </EvidenceBlock>
+      </div>
+    </section>
+
+    <section id="full-stack" className={`${styles.section} ${styles.fullStack}`}>
+      <div className={styles.container}>
+        <SectionHead index="03" eyebrow="FULL-STACK DEVELOPMENT" title="From interface to infrastructure." subtitle="Building connected web experiences across frontend interfaces, backend services, databases, authentication, and third-party integrations — from user interaction to reliable data handling." />
+        <ProgressTrack className={styles.stackDiagram} label="Connected full-stack architecture layers">
+          <div className={styles.stackConnector} aria-hidden="true" />
+          {stackLayers.map(({ icon: Icon, name, subtitle, items }, i) => <article className={styles.stackNode} key={name}>
+            <div className={styles.stackNodeHead}><div className={styles.stackIcon}><Icon size={25} strokeWidth={1.7} aria-hidden="true" /></div><span>0{i + 1} / LAYER</span></div>
+            <h3>{name}</h3><p>{subtitle}</p><ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
+          </article>)}
+          <p className={styles.diagramFooter}><Braces size={19} aria-hidden="true" /> REQUESTS · RESPONSES · AUTHORIZATION · DATA FLOW</p>
+        </ProgressTrack>
+        <EvidenceBlock label="FULL-STACK DEVELOPMENT IN PRACTICE"><p><strong>Handoff Intelligence:</strong> Next.js, Express, MongoDB, and role-aware operational workflows.</p><p><strong>CFO CRAFT:</strong> HTML/CSS/JavaScript, Node.js, PostgreSQL, and Calendar, email, careers, and event integrations.</p></EvidenceBlock>
+      </div>
+    </section>
+
+    <section id="ai-native" className={`${styles.section} ${styles.aiNative}`}>
+      <div className={styles.container}>
+        <SectionHead index="04" eyebrow="AI-NATIVE ENGINEERING" title="AI-assisted. Engineer-verified." subtitle="Using AI as an engineering collaborator to understand problems, explore solutions, accelerate implementation, review code, and validate outcomes — while technical responsibility remains human-led." />
+        <ProgressTrack className={styles.stepGrid} label="AI-integrated engineering workflow">
+          {aiSteps.map(([name, description], i) => <div className={styles.flowStep} key={name}><span>{String(i + 1).padStart(2, "0")}</span><h3>{name}</h3><p>{description}</p></div>)}
+        </ProgressTrack>
+        <div className={styles.principle}><ShieldCheck size={23} aria-hidden="true" /><div><strong>Human judgment and verification at every stage.</strong><p>AI suggestions are reviewed against the actual code, tests, and requirements before acceptance. Provider-dependent functionality is never presented as guaranteed live.</p></div></div>
+        <h3 className={styles.subheading}>AI engineering skills</h3><SkillsList items={aiSkills} />
+        <EvidenceBlock label="AI-NATIVE ENGINEERING IN PRACTICE"><p><strong>Handoff Intelligence:</strong> Optional AI-supported handoff suggestion boundaries, human review, and manual fallback.</p><p><strong>Source-led development:</strong> Inspect existing files, scope changes, evaluate generated proposals, and verify outcomes with focused tests.</p></EvidenceBlock>
+      </div>
+    </section>
+
+    <section id="automation" className={`${styles.section} ${styles.automation}`}>
+      <div className={styles.container}>
+        <SectionHead index="05" eyebrow="AUTOMATION ENGINEERING" title="From manual steps to reliable workflows." subtitle="Designing connected workflows that reduce repetitive manual work, move information between systems, and handle real operations with validation, reliable execution, and traceable outcomes." />
+        <ProgressTrack className={styles.automationTrack} label="Automation workflow from trigger to outcome">
+          {[
+            { icon: Zap, title: "TRIGGER", desc: "A booking request, form submission, approval, or state change." },
+            { icon: Workflow, title: "PROCESS", desc: "Validate input, check rules, access data, and call connected services." },
+            { icon: CheckCircle2, title: "OUTCOME", desc: "Create records, update workflows, and notify the right people." },
+          ].map(({ icon: Icon, title, desc }, i) => <div className={styles.automationNode} key={title}><span>0{i + 1}</span><Icon size={28} aria-hidden="true" /><h3>{title}</h3><p>{desc}</p></div>)}
+        </ProgressTrack>
+        <div className={styles.principle}><ShieldCheck size={22} aria-hidden="true" /><div><strong>Reliability across the workflow.</strong><p>Validation · Access control · Idempotency · Error handling · Auditability</p></div></div>
+        <h3 className={styles.subheading}>Automation engineering skills</h3><SkillsList items={automationSkills} />
+        <div className={styles.exampleGrid}>{automationExamples.map(({ name, text }) => <article className={styles.exampleCard} key={name}><p className={styles.miniEyebrow}>AUTOMATION IN PRACTICE</p><h3>{name}</h3><p>{text}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section id="product-building" className={`${styles.section} ${styles.productBuilding}`}>
+      <div className={styles.container}>
+        <SectionHead index="06" eyebrow="PRODUCT BUILDING" title="From an idea to a working product." subtitle="Turning ideas and real-world requirements into usable digital products through planning, implementation, integrations, testing, deployment, and continuous iteration." />
+        <ProgressTrack className={styles.stepGrid} label="Six stages of the product lifecycle">
+          {productSteps.map(([name, description], i) => <div className={styles.flowStep} key={name}><span>{String(i + 1).padStart(2, "0")}</span><h3>{name}</h3><p>{description}</p></div>)}
+        </ProgressTrack>
+        <div className={styles.principle}><RefreshCw size={23} aria-hidden="true" /><div><strong>Delivery is not the finish line.</strong><p>Each verified release informs the next improvement. Product Building focuses on execution; Product Thinking focuses on what to build and why.</p></div></div>
+        <h3 className={styles.subheading}>Product-building skills</h3><SkillsList items={productSkills} />
+        <div className={styles.exampleGrid}>{products.map(({ title, text }) => <article className={styles.exampleCard} key={title}><p className={styles.miniEyebrow}>BUILT IN PRACTICE</p><h3>{title}</h3><p>{text}</p></article>)}</div>
+      </div>
+    </section>
+
+    <section id="prompt-engineering" className={`${styles.section} ${styles.prompting}`}>
+      <div className={styles.container}>
+        <SectionHead index="07" eyebrow="PROMPT ENGINEERING & CREATION" title="Clarity in. Verifiable outputs out." subtitle="Designing structured instructions and context-rich workflows that guide AI systems toward useful, testable results — from software changes to technical documentation and creative problem-solving." />
+        <div className={styles.explorer}>
+          <div><p className={styles.miniEyebrow}>INTERACTIVE PROMPT BLUEPRINT</p><SelectableExplorer id="prompt-detail" label="Explore prompt blueprint steps" options={promptSteps.map(s => s.label)} selected={promptIndex} onSelect={setPromptIndex} /></div>
+          <div id="prompt-detail" className={styles.explorerDetail} role="region" aria-label={`${prompt.label} prompt blueprint explanation`}>
+            <p className={styles.detailCounter}>0{promptIndex + 1} / 05 · PROMPT BLUEPRINT</p>
+            <h3>{prompt.label}</h3><h4>{prompt.question}</h4><p>{prompt.detail}</p>
+            <div className={styles.exampleNote}><span>EXAMPLE / SOURCE-LED WORKFLOW</span><p>{prompt.example}</p></div>
+            <div className={styles.explorerFooter}><RefreshCw size={16} aria-hidden="true" /> Review → Refine → Validate again</div>
           </div>
+        </div>
+        <h3 className={styles.subheading}>Prompt engineering and creation skills</h3><SkillsList items={promptSkills} />
+        <EvidenceBlock label="PRACTICAL APPLICATION"><p><strong>Source-constrained development:</strong> Scope changes, supply relevant project context, and preserve unrelated functionality.</p><p><strong>Acceptance-driven testing:</strong> Specify expected behavior, edge cases, and review criteria.</p><p><strong>Technical communication:</strong> Structure requirements, documentation, and implementation notes.</p></EvidenceBlock>
+      </div>
+    </section>
 
-          {/* Title */}
-          <h2
-            className="text-[11vw] sm:text-[6vw] font-extrabold mb-10 select-none tracking-tight"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(190,220,255,0.55), rgba(120,120,120,0.45), rgba(255,255,255,0.9))",
-              WebkitTextStroke: "1.6px rgba(255,255,255,0.18)",
-              textShadow: `
-                0 0 18px rgba(200,220,255,0.20),
-                0 0 34px rgba(140,170,255,0.14),
-                inset 0 0 20px rgba(255,255,255,0.20)
-              `,
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            Functional Dev #01
-          </h2>
-          
-          {/* Frosted Glass Bubble Card */}
-          <div className="relative w-full max-w-4xl rounded-3xl p-10 backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_0_80px_-10px_rgba(0,200,255,0.35)] hover:shadow-[0_0_110px_-5px_rgba(0,200,255,0.6)] transition-all duration-700 group">
-
-            {/* Inner Hover Glow */}
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-3xl transition-all duration-700"
-              style={{
-                background: "radial-gradient(circle at center, rgba(0,200,255,0.25), transparent 65%)",
-                filter: "blur(50px)",
-              }}
-            ></div>
-
-            {/* Content */}
-            <div className="relative z-10 flex flex-col gap-6">
-              <h3 className="text-2xl sm:text-3xl font-semibold text-cyan-300 drop-shadow-md">
-                Core Functional Development Skills
-              </h3>
-              <p className="text-gray-300 text-lg sm:text-xl leading-relaxed">
-                Focused on <span className="text-white font-semibold">core programming fundamentals</span> and 
-                <span className="text-cyan-400 font-semibold"> functional engineering</span>. 
-                Building <span className="text-purple-400 font-semibold">clean, modular, high-performance applications</span> is the goal.
-              </p>
-              <ul className="list-disc list-inside text-gray-300 space-y-2">
-                {[
-                  "Programming Languages: JavaScript (ES6+), Python intermediate",
-                  "Data Structures & Algorithms: Arrays, Trees, Sorting, Searching",
-                  "Problem Solving: Logic building, functional decomposition",
-                  "Functional Paradigm: Pure functions, immutability, higher-order functions",
-                  "Testing & Debugging: Unit tests, error handling",
-                  "Best Practices: Clean code, DRY principle, maintainable architecture",
-                ].map((item, i) => (
-                  <li key={i} className="relative group hover:text-cyan-300 transition-colors duration-500">
-                    {item}
-                    <span className="absolute left-0 top-1/2 w-2 h-2 bg-cyan-400 rounded-full opacity-0 group-hover:opacity-100 -translate-y-1/2 animate-pulse"></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-              
-            {/* Floating Tech Icons */}
-            {[
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", top: "-20px", left: "-20px" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", bottom: "-20px", right: "-20px" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", top: "10%", right: "10%" },
-            ].map((icon, i) => (
-              <div key={i} className={`absolute w-20 h-20 animate-floatXY group-hover:scale-110 transition-transform duration-700`} style={{ ...icon }}>
-                <img src={icon.src} alt="Tech Icon" className="w-full h-full drop-shadow-[0_0_20px_rgba(0,255,255,0.5)]"/>
-              </div>
-            ))}
+    <section id="product-thinking" className={`${styles.section} ${styles.productThinking}`}>
+      <div className={styles.container}>
+        <SectionHead index="08" eyebrow="PRODUCT THINKING" title="Build the right thing, not just the thing right." subtitle="Understanding user needs, identifying meaningful problems, evaluating constraints, and making practical decisions that balance usability, engineering complexity, and long-term value." />
+        <div className={styles.questionGrid}>{productQuestions.map((question, i) => <article className={styles.questionCard} key={question.key}><span>0{i + 1}</span><h3>{question.key}</h3><h4>{question.title}</h4><p>{question.description}</p></article>)}</div>
+        <div className={styles.decisionBridge}><ArrowDown size={17} aria-hidden="true" /> EVALUATE TRADE-OFFS → DECIDE → VALIDATE → IMPROVE</div>
+        <h3 className={styles.subheading}>Product-thinking skills</h3><SkillsList items={thinkingSkills} />
+        <div className={styles.explorer}>
+          <div><p className={styles.miniEyebrow}>REAL PRODUCT DECISIONS</p><SelectableExplorer id="decision-detail" label="Explore real product decisions" options={decisions.map(d => d.label)} selected={decisionIndex} onSelect={setDecisionIndex} /></div>
+          <div id="decision-detail" className={styles.explorerDetail} role="region" aria-label={`${decision.label} product decision`}>
+            <p className={styles.detailCounter}>PRODUCT DECISION / 0{decisionIndex + 1}</p><h3>{decision.label}</h3>
+            <DetailItem label="THE PROBLEM">{decision.problem}</DetailItem><DetailItem label="THE DECISION">{decision.decision}</DetailItem><DetailItem label="THE REASONING">{decision.reasoning}</DetailItem>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        {/* main skils 02 section */}
-        <section
-          id="creative-dev"
-          className="min-h-screen flex flex-col justify-center pb-16 sm:pb-0 items-center px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
-          {/* Ambient Layered Aurora Glow */}
-          <div className="absolute inset-0 -z-20">
-            <div className="absolute w-[160%] h-[160%] -top-48 -left-48 
-                            bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-purple-500/15 
-                            blur-[180px] animate-auroraWaveSlow"></div>
-            <div className="absolute w-[150%] h-[150%] -bottom-48 -right-48 
-                            bg-gradient-to-tl from-pink-500/15 via-orange-400/10 to-yellow-500/15 
-                            blur-[150px] animate-auroraWaveSlow delay-1500"></div>
+    <section id="problem-solving" className={`${styles.section} ${styles.problemSolving}`}>
+      <div className={styles.container}>
+        <SectionHead index="09" eyebrow="PROBLEM SOLVING" title="Think clearly. Solve systematically." subtitle="Approaching complex problems through logical reasoning, structured investigation, root-cause analysis, and practical solution design — then verifying the outcome." />
+        <ProgressTrack className={styles.diagnosticTrack} label="Four-stage engineering problem-solving loop">
+          {[
+            ["DEFINE", "Understand the actual problem", Target],
+            ["INVESTIGATE", "Gather evidence and isolate causes", Search],
+            ["SOLVE", "Choose and implement an approach", Lightbulb],
+            ["VERIFY", "Test the result and prevent regression", ShieldCheck],
+          ].map(([title, description, Icon], i) => <div className={styles.diagnosticNode} key={title}><span>0{i + 1}</span><Icon size={26} aria-hidden="true" /><h3>{title}</h3><p>{description}</p></div>)}
+        </ProgressTrack>
+        <div className={styles.principle}><RefreshCw size={22} aria-hidden="true" /><div><strong>If verification fails, investigate and refine.</strong><p>Evidence guides the next iteration rather than assuming the first fix is correct.</p></div></div>
+        <h3 className={styles.subheading}>Problem-solving skills</h3><SkillsList items={problemSkills} />
+        <div className={styles.explorer}>
+          <div><p className={styles.miniEyebrow}>REAL ENGINEERING PROBLEMS</p><SelectableExplorer id="problem-detail" label="Explore engineering problem solutions" options={problemCases.map(c => c.label)} selected={problemIndex} onSelect={setProblemIndex} /></div>
+          <div id="problem-detail" className={styles.explorerDetail} role="region" aria-label={`${problem.label} investigation`}>
+            <p className={styles.detailCounter}>ENGINEERING CASE / 0{problemIndex + 1}</p><h3>{problem.label}</h3>
+            <DetailItem label="01 / THE PROBLEM">{problem.problem}</DetailItem><DetailItem label="02 / INVESTIGATION">{problem.investigate}</DetailItem><DetailItem label="03 / SOLUTION">{problem.solution}</DetailItem><DetailItem label="04 / VERIFICATION">{problem.verify}</DetailItem>
           </div>
+        </div>
+        <div className={styles.dsaStrip}><p className={styles.miniEyebrow}>FOUNDATIONS OF LOGICAL REASONING</p><h3>Algorithmic foundations</h3><div className={styles.pills}>{["Arrays & Strings", "Hashing", "Searching & Sorting", "Stacks & Queues", "Recursion", "Linked Lists", "Trees & Graphs", "Time & Space Complexity"].map(s => <span key={s}>{s}</span>)}</div><p className={styles.dsaNote}>Learning and practice foundations — not a claim of advanced mastery in every topic.</p></div>
+      </div>
+    </section>
 
-          {/* Title */}
-          <h2
-            className="text-[11vw] sm:text-[6vw] font-extrabold mb-10 select-none tracking-tight"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(190,220,255,0.55), rgba(120,120,120,0.45), rgba(255,255,255,0.9))",
-              WebkitTextStroke: "1.6px rgba(255,255,255,0.18)",
-              textShadow: `
-                0 0 18px rgba(200,220,255,0.20),
-                0 0 34px rgba(140,170,255,0.14),
-                inset 0 0 20px rgba(255,255,255,0.20)
-              `,
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            Creative Dev #02
-          </h2>
-          
-          {/* Frosted Glass Card */}
-          <div className="relative w-full max-w-4xl rounded-3xl p-10 backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_0_80px_-10px_rgba(255,105,180,0.35)] hover:shadow-[0_0_110px_-5px_rgba(255,105,180,0.6)] transition-all duration-700 group">
-          
-            {/* Hover Glow */}
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-3xl transition-all duration-700"
-              style={{
-                background: "radial-gradient(circle at center, rgba(255,105,180,0.25), transparent 65%)",
-                filter: "blur(50px)",
-              }}
-            ></div>
+    <section id="technical-toolbox" className={`${styles.section} ${styles.toolboxSection}`}>
+      <div className={styles.container}>
+        <SectionHead index="10" eyebrow="TECHNICAL TOOLBOX" title="Tools of the trade." subtitle="Languages, frameworks, platforms, and integrations behind the work — with project-applied technologies distinguished from ongoing learning and practice." />
+        <div className={styles.toolboxGrid}>{toolbox.map(({ icon: Icon, name, skills, practice }) => <article className={styles.toolboxCard} key={name}>
+          <div className={styles.toolboxHead}><Icon size={23} aria-hidden="true" /><h3>{name}</h3></div>
+          <p className={styles.toolType}>USED IN PROJECTS / HANDS-ON WORK</p><div className={styles.pills}>{skills.map(s => <span key={s}>{s}</span>)}</div>
+          {practice.length > 0 && <><p className={styles.toolType}>PRACTICE / QUALIFIED EXPERIENCE</p><div className={`${styles.pills} ${styles.practicePills}`}>{practice.map(s => <span key={s}>{s}</span>)}</div></>}
+        </article>)}</div>
+        <p className={styles.toolNote}>Technologies are presented by demonstrated use or current practice, not percentage ratings. Individual project case studies give the fuller implementation context.</p>
+      </div>
+    </section>
 
-            {/* Content */}
-            <div className="relative z-10 flex flex-col gap-6">
-              <h3 className="text-2xl sm:text-3xl font-semibold text-pink-300 drop-shadow-md">
-                Core Creative Development Skills
-              </h3>
-              <p className="text-gray-300 text-lg sm:text-xl leading-relaxed">
-                Focused on <span className="text-white font-semibold">UI/UX design</span>, 
-                <span className="text-pink-400 font-semibold"> animations</span>, 
-                and <span className="text-purple-400 font-semibold">interactive experiences</span>. Creating immersive digital aesthetics is the goal.
-              </p>
-              <ul className="list-disc list-inside text-gray-300 space-y-2">
-                {[
-                  "React & Next.js: Modern component-based UI design",
-                  "Framer Motion & GSAP ScrollTrigger: Smooth animations & scroll effects",
-                  "3D & Interactive: Three.js, CSS 3D transforms, immersive UX",
-                  "Text Animations: Letter splitting, gradient effects, dynamic typography",
-                  "Performance Optimization: Lazy loading, animation batching, minimal re-renders",
-                  "Creative UI/UX: Responsive, interactive, futuristic interfaces",
-                ].map((item, i) => (
-                  <li key={i} className="relative group hover:text-pink-300 transition-colors duration-500">
-                    {item}
-                    <span className="absolute left-0 top-1/2 w-2 h-2 bg-pink-400 rounded-full opacity-0 group-hover:opacity-100 -translate-y-1/2 animate-pulse"></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-              
-            {/* Floating Tech SVGs */}
-            {[
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", top: "-20px", left: "-20px" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", bottom: "-20px", right: "-20px" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg", top: "10%", right: "10%" },
-              { src: "https://static.cdnlogo.com/logos/g/31/gsap-greensock.svg", bottom: "15%", left: "15%" },
-            ].map((icon, i) => (
-              <div key={i} className="absolute w-20 h-20 animate-floatXY group-hover:scale-110 transition-transform duration-700" style={{ ...icon }}>
-                <img src={icon.src} alt="Tech Icon" className="w-full h-full drop-shadow-[0_0_20px_rgba(255,182,193,0.5)]"/>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* main skils 03 section */}
-        <section
-          id="full-stack-dev"
-          className="min-h-screen flex flex-col pb-16 sm:pb-0 justify-center items-center px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
-          {/* Ambient Layered Aurora Glow */}
-          <div className="absolute inset-0 -z-20">
-            <div className="absolute w-[160%] h-[160%] -top-48 -left-48 
-                            bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-purple-500/15 
-                            blur-[180px] animate-auroraWaveSlow"></div>
-            <div className="absolute w-[150%] h-[150%] -bottom-48 -right-48 
-                            bg-gradient-to-tl from-pink-500/15 via-orange-400/10 to-yellow-500/15 
-                            blur-[150px] animate-auroraWaveSlow delay-1500"></div>
-          </div>
-
-          {/* Title */}
-          <h2
-            className="text-[11vw] sm:text-[6vw] font-extrabold mb-10 select-none tracking-tight"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(190,220,255,0.55), rgba(120,120,120,0.45), rgba(255,255,255,0.9))",
-              WebkitTextStroke: "1.6px rgba(255,255,255,0.18)",
-              textShadow: `
-                0 0 18px rgba(200,220,255,0.20),
-                0 0 34px rgba(140,170,255,0.14),
-                inset 0 0 20px rgba(255,255,255,0.20)
-              `,
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            Full Stack Dev #03
-          </h2>
-          
-          {/* Frosted Glass Card */}
-          <div className="relative w-full max-w-4xl rounded-3xl p-10 backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_0_80px_-10px_rgba(0,255,200,0.35)] hover:shadow-[0_0_110px_-5px_rgba(0,255,200,0.6)] transition-all duration-700 group">
-
-            {/* Inner Hover Glow */}
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-3xl transition-all duration-700"
-              style={{
-                background: "radial-gradient(circle at center, rgba(0,255,200,0.25), transparent 65%)",
-                filter: "blur(50px)",
-              }}
-            ></div>
-
-            {/* Content */}
-            <div className="relative z-10 flex flex-col gap-6">
-              <h3 className="text-2xl sm:text-3xl font-semibold text-cyan-300 drop-shadow-md">
-                Core Full Stack Development Skills
-              </h3>
-            
-              <p className="text-gray-300 text-lg sm:text-xl leading-relaxed">
-                Bridging <span className="text-white font-semibold">frontend and backend</span> with 
-                <span className="text-cyan-400 font-semibold"> scalable architecture</span>. 
-                Building <span className="text-green-400 font-semibold">robust, maintainable, high-performance applications</span> is the goal.
-              </p>
-            
-              <ul className="list-disc list-inside text-gray-300 space-y-2">
-                {[
-                  "Frontend: HTML, CSS, JavaScript (ES6+), jQuery, Bootstrap 4 & 5",
-                  "Backend: PHP, server-side logic, REST APIs",
-                  "Database: MySQL, queries, schema design",
-                  "AJAX & API Integration: Dynamic data fetching & JSON",
-                  "Full-stack architecture: Frontend + Backend + Database integration",
-                  "Best Practices: Clean code, maintainable, reusable components",
-                ].map((item, i) => (
-                  <li key={i} className="relative group hover:text-cyan-300 transition-colors duration-500">
-                    {item}
-                    <span className="absolute left-0 top-1/2 w-2 h-2 bg-cyan-400 rounded-full opacity-0 group-hover:opacity-100 -translate-y-1/2 animate-pulse"></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-              
-            {/* Floating Tech SVGs */}
-            {[
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg", top: "-20px", left: "-20px" },
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg", bottom: "-20px", right: "-20px" },
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", top: "10%", right: "10%" },
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", bottom: "15%", left: "15%" },
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", top: "20%", left: "30%" },
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg", top: "5%", left: "60%" },
-                { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg", bottom: "10%", right: "40%" },
-              ].map((icon, i) => (
-              <div key={i} className="absolute w-20 h-20 animate-floatXY group-hover:scale-110 transition-transform duration-700" style={{ ...icon }}>
-                <img src={icon.src} alt="Tech Icon" className="w-full h-full drop-shadow-[0_0_20px_rgba(0,255,200,0.5)]" />
-              </div>
-            ))}
-          </div>
-          
-          {/* Keyframes */}
-          <style>{`
-            @keyframes atomFloat {
-              0% { transform: translateY(0px); opacity: 0.3; }
-              50% { transform: translateY(-25px); opacity: 0.65; }
-              100% { transform: translateY(0px); opacity: 0.3; }
-            }
-            @keyframes glassPulse {
-              0% {
-                text-shadow:
-                  0 0 15px rgba(200,220,255,0.25),
-                  0 0 28px rgba(170,200,255,0.16),
-                  inset 0 0 18px rgba(255,255,255,0.15);
-              }
-              100% {
-                text-shadow:
-                  0 0 24px rgba(200,220,255,0.35),
-                  0 0 38px rgba(170,200,255,0.22),
-                  inset 0 0 26px rgba(255,255,255,0.25);
-              }
-            }
-          
-            @keyframes auroraWaveSlow {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(50px) translateY(-30px) rotate(8deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-          
-            @keyframes floatXY {
-              0% { transform: translate(0,0) rotate(0deg); }
-              25% { transform: translate(15px,-10px) rotate(15deg); }
-              50% { transform: translate(0,15px) rotate(0deg); }
-              75% { transform: translate(-10px,-10px) rotate(-10deg); }
-              100% { transform: translate(0,0) rotate(0deg); }
-            }
-          `}</style>
-          
-        </section>
-
-        {/* main skils 04 section */}
-        <section
-          id="mern-stack-dev"
-          className="min-h-screen flex flex-col justify-center pb-16 sm:pb items-center px-6 relative overflow-hidden bg-gradient-to-b from-black via-[#0a0a0a] to-black"
-        >
-          
-          {/* Ambient Layered Aurora Glow */}
-          <div className="absolute inset-0 -z-20">
-            <div className="absolute w-[160%] h-[160%] -top-48 -left-48 
-                            bg-gradient-to-br from-cyan-500/15 via-blue-500/10 to-purple-500/15 
-                            blur-[180px] animate-auroraWaveSlow"></div>
-            <div className="absolute w-[150%] h-[150%] -bottom-48 -right-48 
-                            bg-gradient-to-tl from-pink-500/15 via-orange-400/10 to-yellow-500/15 
-                            blur-[150px] animate-auroraWaveSlow delay-1500"></div>
-          </div>
-
-          {/* Title */}
-          <h2
-            className="text-[11vw] sm:text-[6vw] font-extrabold mb-10 select-none tracking-tight"
-            style={{
-              fontFamily: "Poppins, Inter, sans-serif",
-              color: "transparent",
-              WebkitBackgroundClip: "text",
-              backgroundImage:
-                "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(190,220,255,0.55), rgba(120,120,120,0.45), rgba(255,255,255,0.9))",
-              WebkitTextStroke: "1.6px rgba(255,255,255,0.18)",
-              textShadow: `
-                0 0 18px rgba(200,220,255,0.20),
-                0 0 34px rgba(140,170,255,0.14),
-                inset 0 0 20px rgba(255,255,255,0.20)
-              `,
-              animation: "glassPulse 4s ease-in-out infinite",
-            }}
-          >
-            MERN Stack Dev #04
-          </h2>
-          
-          {/* Frosted Glass Bubble Card */}
-          <div className="relative w-full max-w-4xl rounded-3xl p-10 backdrop-blur-xl bg-white/5 border border-white/10 shadow-[0_0_80px_-10px_rgba(255,127,80,0.35)] hover:shadow-[0_0_110px_-5px_rgba(255,127,80,0.6)] transition-all duration-700 group">
-                  
-            {/* Inner Hover Glow */}
-            <div
-              className="absolute inset-0 opacity-0 group-hover:opacity-100 rounded-3xl transition-all duration-700"
-              style={{
-                background: "radial-gradient(circle at center, rgba(255,127,80,0.25), transparent 65%)",
-                filter: "blur(50px)",
-              }}
-            ></div>
-        
-            {/* Content */}
-            <div className="relative z-10 flex flex-col gap-6">
-              <h3 className="text-2xl sm:text-3xl font-semibold text-orange-300 drop-shadow-md">
-                Core MERN Stack Skills
-              </h3>
-            
-              <p className="text-gray-300 text-lg sm:text-xl leading-relaxed">
-                Focused on <span className="text-white font-semibold">MongoDB, Express, React, Node</span> integration,
-                <span className="text-orange-400 font-semibold"> full-stack application architecture</span>, 
-                and <span className="text-yellow-400 font-semibold">deploying scalable, high-performance apps</span>.
-              </p>
-            
-              {/* Skill List */}
-              <ul className="list-disc list-inside text-gray-300 space-y-2">
-                {[
-                  "MongoDB: Schema design, aggregation, CRUD operations",
-                  "Express.js: REST API creation, middleware, routing",
-                  "React: Component-based UI, hooks, state management",
-                  "Node.js: Server-side logic, asynchronous programming",
-                  "Integration: Connecting frontend, backend & database",
-                  "Deployment: Vercel, Netlify, Heroku, cloud basics",
-                ].map((item, i) => (
-                  <li key={i} className="relative group hover:text-orange-300 transition-colors duration-500">
-                    {item}
-                    <span className="absolute left-0 top-1/2 w-2 h-2 bg-orange-400 rounded-full opacity-0 group-hover:opacity-100 -translate-y-1/2 animate-pulse"></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-              
-            {/* Floating MERN Tech SVGs */}
-            {[
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", top: "-20px", left: "-20px" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", bottom: "-20px", right: "-20px" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg", top: "10%", right: "10%" },
-              { src: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", bottom: "15%", left: "15%" },
-            ].map((icon, i) => (
-              <div key={i} className="absolute w-20 h-20 animate-floatXY group-hover:scale-110 transition-transform duration-700" style={{ ...icon }}>
-                <img src={icon.src} alt="Tech Icon" className="w-full h-full drop-shadow-[0_0_20px_rgba(255,127,80,0.5)]" />
-              </div>
-            ))}
-          </div>
-          
-          {/* Keyframes */}
-          <style>{`
-            @keyframes atomFloat {
-              0% { transform: translateY(0px); opacity: 0.3; }
-              50% { transform: translateY(-25px); opacity: 0.65; }
-              100% { transform: translateY(0px); opacity: 0.3; }
-            }
-            @keyframes glassPulse {
-              0% {
-                text-shadow:
-                  0 0 15px rgba(200,220,255,0.25),
-                  0 0 28px rgba(170,200,255,0.16),
-                  inset 0 0 18px rgba(255,255,255,0.15);
-              }
-              100% {
-                text-shadow:
-                  0 0 24px rgba(200,220,255,0.35),
-                  0 0 38px rgba(170,200,255,0.22),
-                  inset 0 0 26px rgba(255,255,255,0.25);
-              }
-            }
-          
-            @keyframes auroraWaveSlow {
-              0% { transform: translateX(0) translateY(0) rotate(0deg); }
-              50% { transform: translateX(50px) translateY(-30px) rotate(8deg); }
-              100% { transform: translateX(0) translateY(0) rotate(0deg); }
-            }
-          
-            @keyframes floatXY {
-              0% { transform: translate(0,0) rotate(0deg); }
-              25% { transform: translate(15px,-10px) rotate(15deg); }
-              50% { transform: translate(0,15px) rotate(0deg); }
-              75% { transform: translate(-10px,-10px) rotate(-10deg); }
-              100% { transform: translate(0,0) rotate(0deg); }
-            }
-          `}</style>
-                  
-        </section>
-          
-        {/* ADVANCED IMMERSIVE FULLSCREEN SKILLS WITH MULTI-GLOW SYSTEM */}
-        <section className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-[#05060a] py-20">
-                  
-          {/* Particles */}
-          {[...Array(30)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-[6px] sm:w-[8px] h-[6px] sm:h-[8px] bg-white/30 rounded-full blur-[2px]"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animation: `particleFloat ${3 + Math.random() * 4}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 4}s`,
-              }}
-            />
-          ))}
-        
-          {/* Aurora Background */}
-          <div className="absolute inset-0 -z-20">
-            <div className="absolute w-[200%] h-[200%] -top-40 -left-40 sm:w-[170%] sm:h-[170%]
-                            bg-gradient-to-br from-cyan-500/20 via-blue-400/10 to-purple-500/20
-                            blur-[160px] opacity-40 animate-auroraWaveSlow"></div>
-            <div className="absolute w-[190%] h-[190%] -bottom-40 -right-40 sm:w-[160%] sm:h-[160%]
-                            bg-gradient-to-tl from-pink-500/20 via-orange-400/15 to-yellow-500/20
-                            blur-[150px] opacity-35 animate-auroraWaveSlow delay-1200"></div>
-          </div>
-        
-          {/* Glow Classes */}
-          <style>
-            {`
-              .glow-cyan { --glow-shadow: 0 0 70px -10px rgba(0,255,255,0.45); --glow-hover: 0 0 120px -5px rgba(0,255,255,0.9); --glow-border: rgba(0,255,255,0.35); }
-              .glow-magenta { --glow-shadow: 0 0 70px -10px rgba(255,0,200,0.45); --glow-hover: 0 0 120px -5px rgba(255,0,220,0.9); --glow-border: rgba(255,0,200,0.35); }
-              .glow-emerald { --glow-shadow: 0 0 70px -10px rgba(0,255,150,0.45); --glow-hover: 0 0 120px -5px rgba(0,255,150,0.9); --glow-border: rgba(0,255,150,0.35); }
-              .glow-gold { --glow-shadow: 0 0 70px -10px rgba(255,200,0,0.45); --glow-hover: 0 0 120px -5px rgba(255,200,0,0.95); --glow-border: rgba(255,200,0,0.45); }
-              .glow-pink { --glow-shadow: 0 0 70px -10px rgba(255,30,190,0.45); --glow-hover: 0 0 120px -5px rgba(255,30,200,0.95); --glow-border: rgba(255,30,190,0.45); }
-            `}
-          </style>
-            
-          {/* Skills Grid */}
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 sm:gap-12 max-w-7xl px-4 sm:px-6 w-full">
-            
-            {skillsrates.map((skill, i) => (
-              <div key={i}
-                className={`group relative bg-white/5 backdrop-blur-2xl border border-white/10 
-                            p-6 sm:p-8 rounded-3xl transition-all duration-700 overflow-hidden 
-                            glow-${skill.glow}`}
-                style={{ boxShadow: "var(--glow-shadow)" }}
-                onMouseEnter={(e) => e.currentTarget.style.boxShadow = "var(--glow-hover)"}
-                onMouseLeave={(e) => e.currentTarget.style.boxShadow = "var(--glow-shadow)"}
-              >
-                
-                {/* Glow Overlay */}
-                <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-all duration-700"
-                  style={{
-                    background: `radial-gradient(circle, var(--glow-border), transparent 70%)`,
-                    filter: "blur(40px)"
-                  }}>
-                </div>
-                
-                <div className="relative z-10 text-center flex flex-col gap-3">
-                
-                  {/* Progress Circle */}
-                  <div className="relative w-20 h-20 sm:w-28 sm:h-28 mx-auto mb-3">
-                    <svg className="w-full h-full rotate-[-90deg]">
-                      <circle cx="50%" cy="50%" r="44%" stroke="rgba(255,255,255,0.1)" strokeWidth="6" fill="none" />
-                      <circle cx="50%" cy="50%" r="44%" 
-                        stroke={`url(#grad${i})`} strokeWidth="6" fill="none"
-                        strokeDasharray="276"
-                        strokeDashoffset={`${276 - (parseInt(skill.metric) / 100) * 276}`}
-                        strokeLinecap="round"
-                      />
-                      <defs>
-                        <linearGradient id={`grad${i}`} x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stopColor={skill.color.split(" ")[0].replace("from-", "#")} />
-                          <stop offset="50%" stopColor={skill.color.split(" ")[1].replace("via-", "#")} />
-                          <stop offset="100%" stopColor={skill.color.split(" ")[2].replace("to-", "#")} />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <h1 className="text-xl sm:text-3xl font-black text-white">{skill.metric}</h1>
-                    </div>
-                  </div>
-                
-                  <p className="text-lg sm:text-xl text-gray-200 font-semibold">{skill.name}</p>
-                
-                  <p className="text-gray-400 text-xs sm:text-sm leading-relaxed px-2">
-                    {skill.description}
-                  </p>
-                
-                  {/* Orbit Icons */}
-                  <div className="relative w-full h-12 sm:h-16 mt-2 flex justify-center items-center">
-                    {skill.icons.map((icon, idx) => (
-                      <img
-                        key={idx}
-                        src={icon}
-                        alt={skill.name}
-                        className={`w-8 h-8 sm:w-10 sm:h-10 absolute animate-orbit${idx}`}
-                      />
-                    ))}
-                  </div>
-                  
-                </div>
-              </div>
-            ))}
-        
-          </div>
-          
-          {/* Keyframes */}
-          <style>{`
-            @keyframes particleFloat {
-              0% { transform: translateY(0px); opacity: 0.3; }
-              50% { transform: translateY(-20px); opacity: 0.6; }
-              100% { transform: translateY(0px); opacity: 0.3; }
-            }
-            @keyframes auroraWaveSlow {
-              0% { transform: translate(0,0) rotate(0deg); }
-              50% { transform: translate(30px,-15px) rotate(5deg); }
-              100% { transform: translate(0,0) rotate(0deg); }
-            }
-          
-            /* Orbit animations scaled for mobile */
-            @keyframes orbit0 {
-              0% { transform: rotate(0deg) translateX(30px) rotate(0deg); }
-              100% { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
-            }
-            @keyframes orbit1 {
-              0% { transform: rotate(120deg) translateX(30px) rotate(-120deg); }
-              100% { transform: rotate(480deg) translateX(30px) rotate(-480deg); }
-            }
-            @keyframes orbit2 {
-              0% { transform: rotate(240deg) translateX(30px) rotate(-240deg); }
-              100% { transform: rotate(600deg) translateX(30px) rotate(-600deg); }
-            }
-          
-            .animate-orbit0 { animation: orbit0 6s linear infinite; }
-            .animate-orbit1 { animation: orbit1 6s linear infinite; }
-            .animate-orbit2 { animation: orbit2 6s linear infinite; }
-          `}</style>
-        
-        </section>
-
-      </main>
-    );
-
+    <section id="engineering-in-practice" className={`${styles.section} ${styles.evidenceSection}`}>
+      <div className={styles.container}>
+        <SectionHead index="11" eyebrow="ENGINEERING IN PRACTICE" title="Real projects. Applied capabilities." subtitle="Different projects demonstrate different parts of the same engineering approach. Explore their actual implementation stories on the Projects page." />
+        <div className={styles.evidenceGrid}>{evidence.map(({ name, detail, href }, i) => <Link href={href} className={styles.projectEvidenceCard} key={name}>
+          <span>0{i + 1} / PROJECT EVIDENCE</span><div><h3>{name}</h3><p>{detail}</p></div><ArrowUpRight size={19} aria-hidden="true" />
+        </Link>)}</div>
+        <Link href="/projects" className={styles.projectsLink}>Explore all project case studies <ArrowRight size={18} aria-hidden="true" /></Link>
+      </div>
+    </section>
+  </main>;
 }

@@ -113,6 +113,7 @@ export default function Home() {
       alt: "Handoff Intelligence software access portal with organization registration and workspace sign-in",
       title: "Handoff Intelligence — Software",
       desc: "A role-based engineering platform for work ownership, structured handoffs, incident tracking, and auditable workflows.",
+      caseStudyHref: "/projects#handoff-software",
       liveUrl: "https://handoff-intelligence-app.vercel.app/access",
     },
     {
@@ -120,6 +121,7 @@ export default function Home() {
       alt: "Handoff Intelligence landing page with engineering continuity hero and illustrated handoff flow",
       title: "Handoff Intelligence — Landing Website",
       desc: "A responsive product website introducing Handoff Intelligence through clear feature storytelling, interactive visuals, and accessible navigation.",
+      caseStudyHref: "/projects#handoff-landing",
       liveUrl: "https://handoff-intelligence.vercel.app",
     },
     {
@@ -127,6 +129,7 @@ export default function Home() {
       alt: "CFO CRAFT homepage showing the fractional finance service introduction",
       title: "CFO CRAFT",
       desc: "A business-focused website with consultation booking, event registrations, career applications, and client access workflows.",
+      caseStudyHref: "/projects#cfo-craft",
       liveUrl: "https://cfocraft.com",
     },
   ];
@@ -608,9 +611,9 @@ export default function Home() {
 
               <div className="relative mt-auto flex w-full flex-col gap-2">
                 <a
-                  href="/projects"
+                  href={project.caseStudyHref}
                   className="flex min-h-11 w-full items-center justify-center rounded-xl bg-gradient-to-r from-white via-[#ececec] to-white px-4 py-2 text-sm font-bold text-black transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,255,255,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-                  aria-label={`View Projects page for ${project.title}`}
+                  aria-label={`View case study for ${project.title}`}
                 >
                   View Case Study <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-2 h-4 w-4 shrink-0">
                     <path d="M7 17 17 7" />
